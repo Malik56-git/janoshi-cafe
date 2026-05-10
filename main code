@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Janoshi — Okara's Finest Café</title>
-<link rel="icon" type="image/png" href="https://i.ibb.co/LzfN0Mh6/janoshi.png">
+<link rel="icon" type="image/png" href="https://i.ibb.co/fz8hVTLk/janoshi.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -37,6 +37,17 @@
     object-fit: cover;
     margin-bottom: 1.2rem;
     border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  /* Gallery Image Support */
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .gallery-item:hover .gallery-img {
+    transform: scale(1.05);
   }
 
   /* NAV */
@@ -96,10 +107,6 @@
     position: absolute; inset: 0; opacity: 0.035;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
     background-size: 200px 200px;
-  }
-  .hero-line {
-    position: absolute; left: 0; top: 50%; width: 3rem; height: 1px;
-    background: var(--gold); transform: translateY(-50%);
   }
   .hero-content {
     position: relative; z-index: 2;
@@ -254,6 +261,7 @@
     position: relative;
     transition: border-color 0.3s, transform 0.3s;
     cursor: default;
+    overflow: hidden;
   }
   .menu-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
   .menu-card-cat {
@@ -293,14 +301,15 @@
     overflow: hidden; position: relative;
   }
   .gallery-item:first-child { grid-row: 1 / 3; }
-  .gallery-placeholder {
-    font-family: 'Playfair Display', serif;
-    font-style: italic; color: rgba(201,168,76,0.3);
-    font-size: 0.9rem; text-align: center; padding: 1rem;
-  }
   .gallery-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(to top, rgba(13,11,8,0.7) 0%, transparent 50%);
+    display: flex; align-items: flex-end; padding: 1.5rem;
+  }
+  .gallery-caption {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; font-style: italic;
+    color: var(--cream); opacity: 0.9;
   }
 
   /* BUFFET */
@@ -412,7 +421,7 @@
     .about-grid, .buffet-inner, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .menu-grid { grid-template-columns: 1fr; }
     .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-    .gallery-item:first-child { grid-row: auto; grid-column: 1 / 3; height: 200px; }
+    .gallery-item:first-child { grid-row: auto; grid-column: 1 / 3; height: 300px; }
     footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
     .footer-links { flex-wrap: wrap; justify-content: center; }
   }
@@ -422,7 +431,7 @@
 
 <nav>
   <div class="nav-logo-container">
-    <img src="https://i.ibb.co/LzfN0Mh6/janoshi.png" alt="Janoshi Logo" class="nav-logo-img">
+    <img src="https://i.ibb.co/fz8hVTLk/janoshi.png" alt="Janoshi Logo" class="nav-logo-img">
     <div class="nav-logo">Janoshi</div>
   </div>
   <ul class="nav-links">
@@ -558,21 +567,35 @@
   <div class="section-tag">Gallery</div>
   <h2>Moments at Janoshi</h2>
   <div class="gallery-grid">
-    <div class="gallery-item" style="background: linear-gradient(135deg, #1C1410 0%, #2A1F0E 100%);">
-      <div class="gallery-overlay"></div>
-      <div class="gallery-placeholder">🍽️<br>Interior &amp;<br>Ambiance<br><span style="font-size:0.7rem;opacity:0.5">(Photos yahan aayenge)</span></div>
+    <div class="gallery-item">
+      <img src="https://i.ibb.co/DH6fpd55/interior.jpg" alt="Janoshi Interior" class="gallery-img">
+      <div class="gallery-overlay">
+        <div class="gallery-caption">Premium Interior & Ambiance</div>
+      </div>
     </div>
-    <div class="gallery-item" style="background: linear-gradient(135deg, #1A1208 0%, #261C0A 100%);">
-      <div class="gallery-placeholder">🍔<br>Signature<br>Dishes</div>
+    <div class="gallery-item">
+      <img src="https://i.ibb.co/zwgBG6R/janoshi-cafe.jpg" alt="Janoshi Exterior" class="gallery-img">
+      <div class="gallery-overlay">
+        <div class="gallery-caption">Signature Vibes</div>
+      </div>
     </div>
-    <div class="gallery-item" style="background: linear-gradient(135deg, #0E1418 0%, #141C20 100%);">
-      <div class="gallery-placeholder">☕<br>Café<br>Corner</div>
+    <div class="gallery-item">
+      <img src="https://i.ibb.co/VY7tJsqn/cafe.jpg" alt="Janoshi Cafe Corner" class="gallery-img">
+      <div class="gallery-overlay">
+        <div class="gallery-caption">Café Corner</div>
+      </div>
     </div>
-    <div class="gallery-item" style="background: linear-gradient(135deg, #18100A 0%, #221608 100%);">
-      <div class="gallery-placeholder">👨‍👩‍👧<br>Family<br>Moments</div>
+    <div class="gallery-item">
+      <img src="https://i.ibb.co/3YrQ8X33/family-moments.jpg" alt="Family Moments" class="gallery-img">
+      <div class="gallery-overlay">
+        <div class="gallery-caption">Family Moments</div>
+      </div>
     </div>
-    <div class="gallery-item" style="background: linear-gradient(135deg, #121814 0%, #181E16 100%);">
-      <div class="gallery-placeholder">🥗<br>Fresh<br>Preparations</div>
+    <div class="gallery-item">
+      <img src="https://i.ibb.co/HfYN929b/fresh.jpg" alt="Fresh Preparations" class="gallery-img">
+      <div class="gallery-overlay">
+        <div class="gallery-caption">Fresh Preparations</div>
+      </div>
     </div>
   </div>
 </section>
@@ -629,20 +652,20 @@
     </div>
     <div>
       <p style="font-size:0.88rem; color:var(--cream-dim); margin-bottom:1.5rem;">Table reservation ya koi sawal — hamare saath rabta karein:</p>
-      <div class="contact-form">
-        <input type="text" placeholder="Aapka Naam">
-        <input type="tel" placeholder="Phone Number">
-        <input type="text" placeholder="Kitne log? (e.g. 4 persons)">
-        <textarea placeholder="Koi special request ya sawal..."></textarea>
-        <button class="btn-primary">Message Bhejein</button>
-      </div>
+      <form action="https://formspree.io/f/YOUR_ID_HERE" method="POST" class="contact-form">
+        <input type="text" name="name" placeholder="Aapka Naam" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <input type="text" name="guests" placeholder="Kitne log? (e.g. 4 persons)">
+        <textarea name="message" placeholder="Koi special request ya sawal..."></textarea>
+        <button type="submit" class="btn-primary">Message Bhejein</button>
+      </form>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="footer-logo-container">
-    <img src="https://i.ibb.co/LzfN0Mh6/janoshi.png" alt="Janoshi Logo" style="height: 30px;">
+    <img src="https://i.ibb.co/fz8hVTLk/janoshi.png" alt="Janoshi Logo" style="height: 30px;">
     <div class="footer-logo">Janoshi</div>
   </div>
   <div class="footer-links">
